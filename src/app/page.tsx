@@ -2,9 +2,13 @@ import type { Metadata } from 'next';
 import Lobby from '@/components/Lobby';
 import JsonLd from '@/components/JsonLd';
 import { GAMES } from '@/lib/games';
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
+import { pageMetadata } from '@/lib/seo';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from '@/lib/site';
 
-export const metadata: Metadata = { alternates: { canonical: '/' } };
+const HOME_TITLE = `${SITE_NAME} – ${SITE_TAGLINE}`;
+
+// `absolute` keeps the layout's "· Verdant" template off the home title, which already starts with the name.
+export const metadata: Metadata = { ...pageMetadata('/', HOME_TITLE, SITE_DESCRIPTION), title: { absolute: HOME_TITLE } };
 
 const jsonLd = {
   '@context': 'https://schema.org',

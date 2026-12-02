@@ -1,13 +1,15 @@
 /** `/privacy`: the privacy policy. */
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { pageMetadata } from '@/lib/seo';
 import { CONTACT_EMAIL, formatDate, LEGAL_UPDATED } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy',
-  alternates: { canonical: '/privacy' },
-  description: 'What Verdant stores and which statistics it collects.',
-};
+export const metadata: Metadata = pageMetadata(
+  '/privacy',
+  'Privacy Policy',
+  'What Verdant stores and which statistics it collects.',
+  { siteImage: true },
+);
 
 const UPDATED = formatDate(LEGAL_UPDATED);
 

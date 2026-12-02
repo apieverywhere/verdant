@@ -1,13 +1,15 @@
 /** `/terms`: the terms of service for playing on Verdant. */
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { pageMetadata } from '@/lib/seo';
 import { CONTACT_EMAIL, formatDate, LEGAL_UPDATED } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'Terms of Service',
-  alternates: { canonical: '/terms' },
-  description: 'The rules for using Verdant: free browser games, no accounts, fair play.',
-};
+export const metadata: Metadata = pageMetadata(
+  '/terms',
+  'Terms of Service',
+  'The rules for using Verdant: free browser games, no accounts, fair play.',
+  { siteImage: true },
+);
 
 const UPDATED = formatDate(LEGAL_UPDATED);
 

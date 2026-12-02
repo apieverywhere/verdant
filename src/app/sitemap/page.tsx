@@ -3,12 +3,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SiteFooter, SiteHeader } from '@/components/SiteChrome';
 import { GAMES } from '@/lib/games';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Sitemap',
-  alternates: { canonical: '/sitemap' },
-  description: 'Every section of Verdant in one place.',
-};
+export const metadata: Metadata = pageMetadata('/sitemap', 'Sitemap', 'Every section of Verdant in one place.', {
+  siteImage: true,
+});
 
 interface Entry {
   label: string;
